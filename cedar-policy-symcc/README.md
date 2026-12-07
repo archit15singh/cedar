@@ -29,6 +29,23 @@ The following example assumes that you have set the following environment variab
 CVC5=<path to cvc5 1.3.1 executable>
 ```
 
+### Solver versions and benchmarking
+
+For `cedar-policy-symcc` 0.9.0, use cvc5 1.3.1. The standard Cedar test
+suite runs against that version in CI. The benchmark also exercises 1.2.1
+and 1.4.2 on the Cedar example policies.
+
+Download the solver binaries for your operating system and architecture from
+the [cvc5 releases](https://github.com/cvc5/cvc5/releases). From the repository
+root, pass the paths to the three executables.
+
+```sh
+scripts/benchmark_symcc.sh /path/to/cvc5-1.2.1 /path/to/cvc5-1.3.1 /path/to/cvc5-1.4.2
+```
+
+The script builds the tests once and reports median wall-clock times across
+three serial runs per solver. Compare results from the same machine.
+
 ## Example
 
 To verify that a policy set does not always allow every well-formed request:
